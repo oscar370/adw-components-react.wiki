@@ -15,6 +15,7 @@
 - motion/react
 - react-router-dom
 - HeaderBar component
+- AnimatedRoutes component
 - Tailwind
 
 ## Considerations
