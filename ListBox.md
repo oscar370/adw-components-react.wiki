@@ -1,5 +1,3 @@
-# ListBox
-
 ## Usage
 
 ```tsx
