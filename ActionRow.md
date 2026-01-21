@@ -1,45 +1,42 @@
 ## Usage
 ```tsx
-// As a button
-<ActionRow 
-  as="button"
-  title="Settings" 
-  subtitle="Account preferences" 
-  icon={<SettingsIcon />}
-  onClick={() => console.log("Settings clicked")}
-/>
+// Basic usage (as div)
+<ActionRow title="Profile" subtitle="View your profile" />
 
-// As a Link (React Router)
+// As button (interactive)
 <ActionRow
-  as={Link} 
-  title="Dashboard" 
-  to="/dashboard"
-  isActive={true}
-  icon={<DashboardIcon />}
-  accent="text-(--text)"
+  title="Edit"
+  onClick={() => console.log('Edit clicked')}
+  as="button"
 />
 
-// As a static row
-<ActionRow 
-  title="Storage" 
-  subtitle="5.2 GB used" 
-  property={true}
-  icon={<StorageIcon />}
+// As Link (with react-router-dom)
+<ActionRow
+  title="Dashboard"
+  to="/dashboard"
+  isActive={currentPath === '/dashboard'}
+  as={Link}
+/>
+
+// With icon and property variant
+<ActionRow
+  title="Location"
+  subtitle="Current location"
+  icon={<MapPin className="h-4 w-4" />}
+  property
 />
 ```
 
 ## Dependencies
-- **clsx** (for conditional class names)
-- **react-router-dom** (for `Link` component)
-- **Tailwind CSS variables** defined in index.css:
-  - `--hover`, `--active`, `--accent`, `--dim-fg`
+- clsx (for class merging)
+- react-router-dom (for Link component)
+- Tailwind CSS (for utility classes and CSS variables: `--hover`, `--active`, `--accent`, `--dim-fg`)
 
 ## Considerations
-- Must be used as a child of `ListBox`
-- **Required props**:
-  - `as="button"`: Requires `onClick`
-  - `as="a"`: Requires `href`
-  - `as="Link"`: Requires `to`
-- `property={true}` adjusts styling for property rows (smaller text, no hover states)
-- Uses `aria-current="page"` for accessibility when `isActive` is true
-- The prop `accent` applies classes to the icon, by default it will set the color defined with `--accent`.
+- The component must be wrapped in `Listbox` component
+- `isActive` only affects interactive elements (button, anchor, Link) and sets `aria-current="page"`
+- `property` variant changes title/subtitle to smaller, dimmed style (`text-sm` and `text-(--dim-fg)`)
+- Icon color defaults to `--accent` (override with `accent` prop)
+- Accessibility: `aria-current` for active items, hidden icon container for screen readers
+- `as` prop must be one of: `"div"`, `"button"`, `"a"`, or `Link` (react-router)
+- Non-interactive mode (`as="div"`) uses `select-text` for copy-paste behavior
