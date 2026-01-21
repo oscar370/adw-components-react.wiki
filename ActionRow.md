@@ -16,6 +16,7 @@
   to="/dashboard"
   isActive={true}
   icon={<DashboardIcon />}
+  accent="text-(--text)"
 />
 
 // As a static row
@@ -41,3 +42,4 @@
   - `as="Link"`: Requires `to`
 - `property={true}` adjusts styling for property rows (smaller text, no hover states)
 - Uses `aria-current="page"` for accessibility when `isActive` is true
+- The prop `accent` applies classes to the icon, by default it will set the color defined with `--accent`.
