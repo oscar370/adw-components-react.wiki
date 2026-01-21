@@ -39,7 +39,7 @@
 ## Dependencies
 - @headlessui/react
 - lucide-react
-- CSS variables: `--hover`, `--dim-fg`, `--accent`, `--dialog-bg`
+- Tailwind with CSS variables: `--hover`, `--dim-fg`, `--accent`, `--dialog-bg`
 
 ## Considerations
 - The component expects to be used within `ListBox` component
