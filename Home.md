@@ -41,31 +41,19 @@ export default defineConfig({
 
 > Use the following guide for more details: https://tailwindcss.com/docs/installation/using-vite
 
-### Alias
+### Import i18next and CSS file
 
-Some imports are done with an alias. To implement this alias, add the following to `vite.config.ts`:
+Add the path to the i18next configuration and CSS file in your `main.tsx`, for example:
 
-```ts
-export default defineConfig({
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
-  // Rest of the code...
-}
-```
+```tsx
+import "./index.css";
+import "./lib/i18next/index.ts";
 
-Also the following in `tsconfig.app.json` and `tsconfig.json`
-
-```ts
-"compilerOptions": {
-  "baseUrl": ".",
-  "paths": {
-    "@/*": ["./src/*"],
-  },
-  // Rest of the code...
-}
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
 ```
 
 ### Storybook
