@@ -1,42 +1,50 @@
 ## Usage
 ```tsx
-// Open a modal (from anywhere in the app)
-const modalId = modal.open("Settings", <SettingsContent />);
-
-// Close a specific modal
-modal.close(modalId);
-
-// Close topmost modal
-modal.close();
-
-// Close all modals
-modal.closeAll();
-```
-
-**Required Setup**:
-```tsx
-// In your root component (e.g., App.tsx)
+// In your app's root layout (e.g., App.tsx)
 function App() {
   return (
-    <>
+    <div>
+      {/* Other content */}
       <ModalManager />
-      {/* ... other components */}
-    </>
+    </div>
   );
 }
+
+// Open a modal from anywhere in your app
+const handleOpen = () => {
+  modal.open("Settings", (
+    <div className="p-4">Custom modal content</div>
+  ));
+};
+
+// Close the top modal
+const handleClose = () => {
+  modal.close();
+};
+
+// Close a specific modal by ID
+const handleSpecificClose = () => {
+  const id = modal.open("Confirmation", ...);
+  modal.close(id);
+};
+
+// Close all modals
+const handleCloseAll = () => {
+  modal.closeAll();
+};
 ```
 
 ## Dependencies
-- **`Modal` component** (requires `@headlessui/react`)
+- `@headlessui/react` (for modal stack management)
+- `react-i18next` (requires "arias" namespace for modal titles)
+- Tailwind CSS (requires `--dialog-bg` token for modal background)
+- Browser support for `crypto.randomUUID()` (standard API)
 
 ## Considerations
-- **Stack Management**:
-   - **`close()`**: Closes the *topmost* modal (last added)
-   - **`closeAll()`**: Immediately removes all modals (no animation)
-   - **`close()` uses 200ms timeout** to remove modals from stack (matches `Modal`'s fade-out transition)
-- **Singleton Constraints**:
-   - **Only one `ModalManager` instance should exist** (placed in root)
-   - Global `modal` object is shared across the app (no isolation)
-- **Animation Timing**:
-   - The 200ms timeout in `close()` aligns with the `Modal` component's fade-out transition
-   - **Do not change this value** without updating the `Modal` component
+- **Stack management**: 
+  - Modals are managed as a stack (last opened appears on top)
+  - Closing a modal removes it from the stack after 200ms (for transition)
+  - `modal.close()` closes the top modal by default
+- **Accessibility**: 
+  - Inherits Headless UI's focus management
+  - Requires translation namespace "arias" for modal titles (`@/lib/i18next`)
