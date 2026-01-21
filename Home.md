@@ -4,4 +4,31 @@ Welcome to the Adw Components React Wiki! This documentation provides detailed u
 
 Each component's page covers available props, accessibility considerations, and integration with i18n (Spanish/English). 
 
-Components are built with Tailwind CSS, Framer Motion, and Headless UI, and some require specific hooks.
+Components are built with Tailwind CSS, clsx, Motion, i18next (translate aria attributes), Headless UI, and some require specific hooks. The CSS variables defined in `@/index.css` are also required.
+
+## Alias
+
+Some imports are done with an alias. To implement this alias, add the following to `vite.config.ts`:
+
+```ts
+export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  // Rest of the code...
+}
+```
+
+Also the following in `tsconfig.app.json` and `tsconfig.json`
+
+```ts
+"compilerOptions": {
+  "baseUrl": ".",
+  "paths": {
+    "@/*": ["./src/*"],
+  },
+  // Rest of the code...
+}
+```
