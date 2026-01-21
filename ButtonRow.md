@@ -1,30 +1,25 @@
 ## Usage
 ```tsx
-// Regular (default)
-<ButtonRow>Save</ButtonRow>
+// Default (regular)
+<ButtonRow>Submit</ButtonRow>
 
-// Suggested (primary action)
-<ButtonRow variant="suggested">Submit</ButtonRow>
+// Suggested variant (accent background)
+<ButtonRow variant="suggested">Save</ButtonRow>
 
-// Destructive (danger)
+// Destructive variant (red background)
 <ButtonRow variant="destructive">Delete</ButtonRow>
 
-// Custom accent (overrides variant)
-<ButtonRow variant="suggested" accent="bg-[#ff6b6b]">Alert</ButtonRow>
+// Disabled state
+<ButtonRow disabled>Submit</ButtonRow>
 ```
 
 ## Dependencies
-- **clsx** (for conditional class merging)
-- **Tailwind CSS variables** defined in index.css:
-  - `--accent`, `--destructive`, `--hover`
-  - *Required for all variants to render correctly*
+- clsx (for class merging)
+- Tailwind CSS (for utility classes and CSS variables: `--accent`, `--destructive`, `--hover`)
 
 ## Considerations
-- **List context**: Must be used as a child of `ListBox`
-- **Customization**:
-  - `accent` prop accepts any valid Tailwind class (e.g., `bg-[#ff6b6b]`)
-  - *Avoid using `accent` with built-in variants (e.g., `suggested`), as it overrides default styles*
-- **Accessibility**:
-  - Disabled state automatically applies `opacity-60` and `cursor-not-allowed`
-  - You can define aria attributes in the component itself.
-- **Layout note**: Uses `min-h-12` for consistent height across all variants
+- Must be used within `ListBox` component
+- `variant` prop affects background color and text color
+- `accent` prop overrides background color (use sparingly for consistency)
+- Disabled state uses Tailwind classes for visual feedback (`opacity-60`, `cursor-not-allowed`)
+- Container uses `min-h-12` for consistent height across variants
