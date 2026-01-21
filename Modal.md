@@ -1,37 +1,21 @@
 ## Usage
 ```tsx
-<Modal 
-  title="Settings" 
-  open={isModalOpen} 
-  onClose={() => setIsModalOpen(false)}
->
-  <div>Modal content here</div>
+<Modal title="Settings" open={isOpen} onClose={closeModal}>
+  <div className="py-4">Content goes here</div>
 </Modal>
 ```
 
 ## Dependencies
-- **`@headlessui/react`**: Core modal components (`Dialog`, `DialogBackdrop`, `DialogPanel`)
-- **`react-i18next`**: For translation (`useTranslation("arias")`)
-- **Tailwind CSS**: Custom variables (`--dialog-bg`, `max-w-150`)
+- `@headlessui/react` (for Dialog, DialogBackdrop, DialogPanel components)
+- `react-i18next`
+- Tailwind CSS (requires `--dialog-bg` token for background color)
 
 ## Considerations
-- **Translation Requirements**:
-   ```json
-   {
-     "arias": {
-       "modal": {
-         "title": "settings-title",
-         "close-button": "Close"
-       }
-     }
-   }
-   ```
-   > There are already translation files you can use in `src/lib/i18next`
-
-- **Behavior**:
-   - **Backdrop**: Black overlay with `50% opacity` (transitions out on close)
-   - **Modal Panel**: Scales down (`95%`) and fades out on close
-   - **Close Button**: Uses hardcoded SVG (themed via `currentColor`)
-- **Layout**:
-   - Header: Title centered (`text-center`), close button right-aligned
-   - Body: Padded (`px-4`) with scrollable content (`overflow-y-auto`)
+- Must have translation namespace "arias" (`@/lib/i18next`)
+- **Accessibility**:
+  - Modal uses Headless UI's built-in focus management
+  - Close button has proper `aria-label` and `title` using translations
+  - Title uses `aria-labelledby` for screen reader accessibility
+- **Behavioral constraints**:
+  - Requires `open` prop to control visibility (boolean)
+  - `onClose` must handle state management (e.g., `setOpen(false)`)
