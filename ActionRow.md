@@ -1,6 +1,4 @@
-### ActionRow Component
-
-#### Usage
+## Usage
 ```tsx
 // As a button
 <ActionRow 
@@ -29,13 +27,13 @@
 />
 ```
 
-#### Dependencies
+## Dependencies
 - **clsx** (for conditional class names)
 - **react-router-dom** (for `Link` component)
 - **Tailwind CSS variables** defined in index.css:
   - `--hover`, `--active`, `--accent`, `--dim-fg`
 
-#### Considerations
+## Considerations
 - Must be used as a child of `ListBox`
 - **Required props**:
   - `as="button"`: Requires `onClick`
