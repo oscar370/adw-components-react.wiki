@@ -14,8 +14,8 @@
 ## Dependencies
 - motion/react
 - react-router-dom
-- HeaderBar component
-- AnimatedRoutes component
+- `HeaderBar` component
+- `AnimatedRoutes` component
 - Tailwind
 
 ## Considerations
