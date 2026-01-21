@@ -1,39 +1,25 @@
 ## Usage
 ```tsx
-<HeaderBar title="Dashboard" isSubPage={true} />
+// Basic header bar (main page)
+<HeaderBar title="Dashboard" />
+
+// Sub-page header bar (with back button)
+<HeaderBar title="User Profile" isSubPage />
 ```
 
 ## Dependencies
-- **`lucide-react`**: For `ChevronLeft` icon
-- **`react-i18next`**: For translation
-- **`react-router-dom`**: For `useNavigate()` (back navigation)
-- **`Sidebar`**: Required for `Sidebar.ToggleButton` (must be imported and configured)
+- lucide-react (for ChevronLeft icon)
+- react-i18next
+- react-router-dom (for `useNavigate` and navigation)
+- Tailwind
 
 ## Considerations
-- **Translation Requirements**:
-  Must provide these keys in `i18n`:
-  ```json
-  {
-    "arias": {
-      "header-bar": {
-        "title": "header-bar-title",
-        "back-button": "Back"
-      }
-    }
-  }
-  ```
-  > There are already translation files you can use in `src/lib/i18next`.
-
+- Must import `Sidebar`, or remove the use of the button
+- Must have translation namespace "arias" with keys (`@/lib/i18next`)
 - **Accessibility**:
-  - Semantic structure with `nav` and `ul` for screen readers
-
-- **Layout**:
-  - Uses Tailwind `grid-cols-3`
-  - Left: Back button (subpages) or sidebar toggle (main pages)
-  - Center: Title (centered via `text-center`)
-  - Right: Empty
-
-- **Behavior**:
-  - `isSubPage={true}` → Shows back button (`navigate(-1)`)
-  - `isSubPage={false}` → Shows sidebar toggle (requires `Sidebar` component)
-  - Title is wrapped in `<span>` with `aria-labelledby`
+  - Back button has proper `aria-label` and `title` using translations
+  - Title uses `aria-labelledby` for screen readers
+  - Semantic navigation structure with proper focus management
+- **Behavioral constraints**:
+  - `isSubPage` prop determines whether to show BackButton or Sidebar.ToggleButton
+  - BackButton navigates to previous route (`navigate(-1)`)
