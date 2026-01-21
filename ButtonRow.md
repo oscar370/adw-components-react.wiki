@@ -18,6 +18,7 @@
 - Tailwind CSS (for utility classes and CSS variables: `--accent`, `--destructive`, `--hover`)
 
 ## Considerations
+- The component accepts the same attributes as a button
 - Must be used within `ListBox` component
 - `variant` prop affects background color and text color
 - `accent` prop overrides background color (use sparingly for consistency)
