@@ -1,6 +1,6 @@
-### Button Component
+# Button Component
 
-#### Usage
+## Usage
 ```tsx
 // Regular (default)
 <Button>Save</Button>
@@ -21,13 +21,13 @@
 <Button variant="suggested" accent="bg-[#ff6b6b]">Alert</Button>
 ```
 
-#### Dependencies
+## Dependencies
 - **clsx** (for conditional class merging)
 - **Tailwind CSS variables** defined in index.css:
   - `--card-bg`, `--accent`, `--destructive`, `--hover`
   - *Required for all variants to render correctly*
 
-#### Considerations
+## Considerations
 - **Wrapper structure**: Uses a `<div>` container for rounded corners/shadows (not a direct `<button>` element)
 - **Variant behavior**:
   - `flat`: Transparent background with no shadow
