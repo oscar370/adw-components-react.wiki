@@ -27,7 +27,7 @@
 - Auto-play pauses on mouse hover/focus and resumes on mouse leave/blur
 - Swipe gestures require minimum confidence threshold (10,000) for navigation
 - Keyboard navigation supported via ArrowLeft/ArrowRight keys
-- Screen reader accessibility:
+- **Screen reader accessibility**:
   * Live region announces current slide number
   * Proper tablist structure for slide indicators
   * ARIA labels for all interactive elements
