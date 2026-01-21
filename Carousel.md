@@ -1,53 +1,36 @@
 ## Usage
 ```tsx
-<Carousel
-  slides={[
-    <div key="1">Slide 1 Content</div>,
-    <div key="2">Slide 2 Content</div>,
-  ]}
-  autoPlay={true}
-  interval={3000}
-  label="Product Carousel"
+// Basic carousel with 3 slides
+<Carousel slides={[
+  <div key="1">Slide 1</div>,
+  <div key="2">Slide 2</div>,
+  <div key="3">Slide 3</div>
+]} />
+
+// Auto-playing carousel with custom interval
+<Carousel 
+  slides={slides} 
+  autoPlay 
+  interval={4000} 
+  label="Image gallery"
 />
 ```
 
 ## Dependencies
-- **`lucide-react`**: For navigation icons (`ChevronLeft`, `ChevronRight`)
-- **`motion/react`**: For animations and gesture handling
-- **`react-i18next`**: For internationalization. Translations are for aria attributes
-- **Tailwind CSS variables**: `--accent` (for navigation dots/controls)
+- lucide-react (for Chevron icons)
+- motion (via `motion/react`)
+- react-i18next
+- Tailwind CSS (requires CSS variables: `--accent`, `--hover`)
 
 ## Considerations
-- **Accessibility**:
-  - Fully keyboard-navigable (Arrow Left/Right keys)
-  - Screen reader support via `aria-label`, `aria-roledescription`, and `aria-live`
-  - Focus management (`onFocus`/`onBlur` pauses auto-play)
-  - Slide index announced via `aria-live="polite"`
-- **Auto-Play Behavior**:
-  - Pauses on hover/focus (via `onMouseEnter`/`onFocus`)
-  - Configurable interval (default: `5000ms`)
-  - Requires `autoPlay={true}` to enable
-- **Navigation**:
-  - Swipe gestures with threshold (`swipeConfidenceThreshold`)
-  - Dot-based navigation (tablist) with active state highlighting
-  - Keyboard-accessible dot navigation
-- **Translation Requirements**:
-  - Must provide translation keys in `i18n`:
-    ```json
-    {
-      "carousel": {
-        "label": "Carousel",
-        "previous-label": "Previous slide",
-        "next-label": "Next slide",
-        "tab-label": "Slide"
-      }
-    }
-    ```
-
-    > There are already translation files you can use in `src/lib/i18next`.
-
-- **Performance**:
-  - Uses `useReducedMotion` to respect system preferences
-  - Optimized for layout transitions via `AnimatePresence`/`motion` components
-- **Layout**:
-  - It is recommended to wrap the component in a `div` or another component that adjusts the height and width. The component will try to occupy the entire space (`w-full h-full`)
+- Requires translation namespace "arias" for ARIA labels (`@/lib/i18next`)
+- Auto-play pauses on mouse hover/focus and resumes on mouse leave/blur
+- Swipe gestures require minimum confidence threshold (10,000) for navigation
+- Keyboard navigation supported via ArrowLeft/ArrowRight keys
+- Screen reader accessibility:
+  * Live region announces current slide number
+  * Proper tablist structure for slide indicators
+  * ARIA labels for all interactive elements
+- Slide indicators use role="tab" with aria-selected state
+- Slide content must be provided as array of React nodes
+- Designed for full-width containers (uses `h-full w-full`)
