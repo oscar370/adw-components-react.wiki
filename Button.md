@@ -24,6 +24,7 @@
 - Tailwind CSS (for utility classes and CSS variables: `--card-bg`, `--accent`, `--destructive`, `--hover`)
 
 ## Considerations
+- The component accepts the same attributes as a button
 - The component wraps the button in a container div for rounded corners, background color and shadows
 - `variant` prop defines background and text styling
 - `pill` variant uses `rounded-full` for circular buttons
