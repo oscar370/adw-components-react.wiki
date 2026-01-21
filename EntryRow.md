@@ -30,6 +30,7 @@
 - Tailwind CSS (requires CSS variables: `--dim-fg`, `--hover`)
 
 ## Considerations
+- The component accepts the same attributes as an input
 - Must be used within `ListBox` component
 - **Accessibility**:
   - Properly associated label via `htmlFor={id}`
