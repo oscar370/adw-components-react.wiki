@@ -1,5 +1,3 @@
-# Button Component
-
 ## Usage
 ```tsx
 // Regular (default)
