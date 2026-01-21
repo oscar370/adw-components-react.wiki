@@ -32,7 +32,6 @@
    - **Backdrop**: Black overlay with `50% opacity` (transitions out on close)
    - **Modal Panel**: Scales down (`95%`) and fades out on close
    - **Close Button**: Uses hardcoded SVG (themed via `currentColor`)
-
 - **Layout**:
    - Header: Title centered (`text-center`), close button right-aligned
    - Body: Padded (`px-4`) with scrollable content (`overflow-y-auto`)
