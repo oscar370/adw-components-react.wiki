@@ -2,14 +2,14 @@
 ```tsx
 // Basic text input row
 <Entry
-  label="Username" 
+  title="Username" 
   name="username" 
   placeholder="Enter your username" 
 />
 
 // Email input with custom type
 <Entry
-  label="Email" 
+  title="Email" 
   name="email" 
   type="email" 
   placeholder="name@example.com" 
@@ -17,7 +17,7 @@
 
 // Password input with value handling
 <Entry
-  label="Password" 
+  title="Password" 
   name="password" 
   type="password" 
   value={password} 
