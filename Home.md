@@ -18,8 +18,6 @@ The cleanest way to integrate these files into your project is by using `degit`.
 npx degit oscar370/adw-components-react-core src
 ```
 
-> If you already have an src folder, you can use the `--force` argument. This will delete duplicate files, so use it with caution.
-
 ### Install dependencies
 
 ```bash
