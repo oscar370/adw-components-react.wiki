@@ -13,8 +13,8 @@
 
 ## Considerations
 
-- The `as` prop is optional (defaults to `"section"`) but must be `"section"` or `"nav"`
+- The `as` prop is optional (defaults to `"section"`). It can be any element. It will inherit the props of that element
+- If the `as` prop is `nav`, the styles change to act as a vertical navigation bar
 - Children must be `ActionRow`, `SwitchRow`, `ButtonRow` or `SelectRow` for proper styling
 - The `headerButton` is optional and accepts any React node
-- When using `as="nav"` the styles changes
 - The `title` and `description` are optional but recommended for accessibility
