@@ -47,7 +47,7 @@ Add the path to the i18next configuration and CSS file in your `main.tsx`, for e
 
 ```tsx
 import "./index.css";
-import "./lib/i18next/index.ts";
+import "./lib/i18next";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
