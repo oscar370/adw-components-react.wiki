@@ -32,12 +32,15 @@ export function AddAccountForm() {
         <Controller
           name="initialBalance"
           control={control}
-          render={({ field }) => (
-            <Entry
+          render={({ field: { onChange, name, value } }) => (
+            <CurrencyEntry
               title={t("fields.balance.label")}
-              type="number"
               required
-              {...field}
+              name={name}
+              value={value}
+              decimalsLimit={2}
+              intlConfig={{ locale, currency }}
+              onValueChange={(value) => onChange(Number(value))}
             />
           )}
         />
