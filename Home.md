@@ -12,6 +12,8 @@ Components are built with Tailwind CSS, clsx, Motion, i18next (translate aria at
 
 The cleanest way to integrate these files into your project is by using `degit`. This will download the files without the Git history, allowing you to start from scratch.
 
+*This guide assumes that you are using Vite*
+
 ### Clone files
 
 ```bash
@@ -22,14 +24,14 @@ npx degit oscar370/adw-components-react-core src
 
 ```bash
 // or npm i
-pnpm add @headlessui/react clsx i18next i18next-browser-languagedetector lucide-react motion react-i18next react-router-dom tailwindcss @tailwindcss/vite
+pnpm add @headlessui/react clsx i18next i18next-browser-languagedetector lucide-react motion react-i18next react-router-dom tailwindcss @tailwindcss/vite react-currency-input-field
 ```
 
 > You can review the wiki entries for the components you are interested in to find out the exact dependencies.
 
 ### Configure TailwindCSS
 
-Add the plugin to your `vite.config.ts` if you use vite:
+Add the plugin to your `vite.config.ts`:
 
 ```ts
 import tailwindcss from "@tailwindcss/vite";
