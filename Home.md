@@ -29,7 +29,7 @@ pnpm add @headlessui/react clsx i18next i18next-browser-languagedetector lucide-
 
 ### Configure TailwindCSS
 
-Add the plugin to your `vite.config.ts`:
+Add the plugin to your `vite.config.ts` if you use vite:
 
 ```ts
 import tailwindcss from "@tailwindcss/vite";
@@ -38,8 +38,6 @@ export default defineConfig({
   plugins: [tailwindcss()],
 });
 ```
-
-> Use the following guide for more details: https://tailwindcss.com/docs/installation/using-vite
 
 ### Import i18next and CSS file
 
