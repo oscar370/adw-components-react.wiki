@@ -20,7 +20,7 @@
 ```
 
 ## Dependencies
-- clsx (for class merging)
+- clsx and twMerge (for class merging)
 - Tailwind CSS (for utility classes and CSS variables: `--card-bg`, `--accent`, `--destructive`, `--hover`)
 
 ## Considerations
