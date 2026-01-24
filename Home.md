@@ -24,7 +24,7 @@ npx degit oscar370/adw-components-react-core src
 
 ```bash
 // or npm i
-pnpm add @headlessui/react clsx i18next i18next-browser-languagedetector lucide-react motion react-i18next react-router-dom tailwindcss @tailwindcss/vite react-currency-input-field
+pnpm add @headlessui/react clsx i18next i18next-browser-languagedetector lucide-react motion react-i18next react-router-dom tailwindcss @tailwindcss/vite react-currency-input-field tailwind-merge
 ```
 
 > You can review the wiki entries for the components you are interested in to find out the exact dependencies.
