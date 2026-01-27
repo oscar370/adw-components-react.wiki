@@ -17,10 +17,8 @@
 - Must import `Sidebar`, or remove the use of the button
 - Must have translation namespace "arias" with keys (`@/lib/i18next`)
 - The prop `backTo` is optional. The default behavior is to go hierarchically backward (ex: "deep1/deep2" → "deep1")
+- `isSubPage` prop determines whether to show BackButton or Sidebar.ToggleButton
 - **Accessibility**:
   - Back button has proper `aria-label` and `title` using translations
   - Title uses `aria-labelledby` for screen readers
   - Semantic navigation structure with proper focus management
-- **Behavioral constraints**:
-  - `isSubPage` prop determines whether to show BackButton or Sidebar.ToggleButton
-  - BackButton navigates to previous route (`navigate(-1)`)
