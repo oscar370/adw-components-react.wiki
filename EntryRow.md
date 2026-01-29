@@ -33,5 +33,5 @@
 - Must be used within `ListBox` component
 - Screen reader support via semantic label structure
 - **Behavioral notes**:
-  - The static checkmark SVG is always visible (not interactive)
+  - The static checkmark SVG can be disabled with the `disabledIcon` prop
   - Input type defaults to "text" but supports all standard HTML types
