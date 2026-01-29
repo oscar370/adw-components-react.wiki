@@ -33,7 +33,7 @@
     { value: 'eur', label: 'EUR' },
   ]}
   onChange={handleCurrencyChange}
-  placeholder: "Select a option"
+  placeholder="Select a option"
 />
 ```
 
