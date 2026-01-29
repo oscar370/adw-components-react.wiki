@@ -20,3 +20,4 @@
 - The `value` must match one of the `options`'s `value` to display correct label
 - The `options` array must contain at least one item
 - Uses Headless UI's Listbox for keyboard accessibility and screen reader support
+- The `title` prop is optional
