@@ -10,7 +10,7 @@
 ## Dependencies
 - lucide-react (for ChevronLeft icon)
 - react-i18next
-- react-router-dom (for `useNavigate` and navigation)
+- react-router-dom (for navigation)
 - Tailwind
 
 ## Considerations
