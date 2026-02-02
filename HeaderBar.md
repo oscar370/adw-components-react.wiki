@@ -20,6 +20,4 @@
 - If there is no state, it will go back by default (if there is something in the history) with `navigate(-1)`.
 - If there is nothing in the history to go back to, it will use `navigate(..)` to go back hierarchically. That is: “deep1/deep2” → “deep1”
 - `isSubPage` prop determines whether to show BackButton or Sidebar.ToggleButton
-- **Accessibility**:
-  - Back button has proper `aria-label` and `title` using translations
-  - Title uses `aria-labelledby` for screen readers
+- Back button has proper `aria-label` and `title` using translations
