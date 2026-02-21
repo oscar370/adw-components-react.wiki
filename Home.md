@@ -55,9 +55,3 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 );
 ```
-
-### Storybook
-
-Each component includes a `.stories.tsx` file. These are for documentation purposes and can be safely deleted if you are not using Storybook in your project.
-
-If you want to keep and use them, check the documentation for installing Storybook: https://storybook.js.org/docs
